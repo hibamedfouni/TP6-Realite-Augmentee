@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP6 - Exercice 2</title>
+
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <style>
+        #statut {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: red;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            z-index: 9999;
+            font-family: Arial;
+        }
+
+        #boutons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+    </style>
+
+    <script>
+        AFRAME.registerComponent('marker-status', {
+            init: function () {
+                const statut = document.querySelector('#statut');
+
+                this.el.addEventListener('markerFound', function () {
+                    statut.textContent = 'Marqueur détecté';
+                    statut.style.backgroundColor = 'green';
+                });
+
+                this.el.addEventListener('markerLost', function () {
+                    statut.textContent = 'Marqueur perdu';
+                    statut.style.backgroundColor = 'red';
+                });
+            }
+        });
+
+        function changerCouleur(couleur) {
+            document.querySelector('#cube')
+                .setAttribute('color', couleur);
+        }
+    </script>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+    <div id="statut">Marqueur perdu</div>
+
+    <div id="boutons">
+        <button style="background: #E74C3C;"
+                onclick="changerCouleur('#E74C3C')">
+            Rouge
+        </button>
+
+        <button style="background: #27AE60;"
+                onclick="changerCouleur('#27AE60')">
+            Vert
+        </button>
+
+        <button style="background: #3498DB;"
+                onclick="changerCouleur('#3498DB')">
+            Bleu
+        </button>
+    </div>
+
+    <a-scene embedded
+             vr-mode-ui="enabled: false"
+             arjs="sourceType: webcam; debugUIEnabled: false;">
+
+        <a-marker preset="hiro" marker-status>
+
+            <!-- Cube avec rotation continue -->
+            <a-box
+                id="cube"
+                position="-0.6 0.5 0"
+                rotation="0 0 0"
+                width="0.7"
+                height="0.7"
+                depth="0.7"
+                color="#E74C3C"
+                animation="property: rotation;
+                           to: 0 360 0;
+                           dur: 4000;
+                           easing: linear;
+                           loop: true">
+            </a-box>
+
+            <!-- Sphère avec pulsation -->
+            <a-sphere
+                position="0.6 0.5 0"
+                radius="0.35"
+                color="#3498DB"
+                animation="property: scale;
+                           from: 1 1 1;
+                           to: 1.5 1.5 1.5;
+                           dur: 1500;
+                           dir: alternate;
+                           loop: true">
+            </a-sphere>
+
+        </a-marker>
+
+        <a-entity camera></a-entity>
+
+    </a-scene>
+
+</body>
+</html>
